@@ -5,10 +5,19 @@ defineProps({
     required: true
   }
 })
+<<<<<<< HEAD
 </script>
 
 <template>
   <li class="todo-item">
+=======
+
+const emit = defineEmits(['toggle'])
+</script>
+
+<template>
+  <li class="todo-item" @click="emit('toggle', todo.id)">
+>>>>>>> feature/项目组件化
     <span class="checkbox" :class="{ checked: todo.done }">
       {{ todo.done ? '✓' : '' }}
     </span>
@@ -24,6 +33,10 @@ defineProps({
   align-items: center;
   padding: 14px 16px;
   border-radius: 8px;
+<<<<<<< HEAD
+=======
+  cursor: pointer;
+>>>>>>> feature/项目组件化
   transition: background-color 0.2s;
 }
 
