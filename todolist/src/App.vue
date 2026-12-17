@@ -1,20 +1,34 @@
 <script setup>
+import { ref } from 'vue'
+import TodoInput from './components/TodoInput.vue'
 import TodoList from './components/TodoList.vue'
 
-const todos = [
+const todos = ref([
   { id: 1, text: '完成项目需求文档', done: true },
   { id: 2, text: '设计数据库表结构', done: true },
   { id: 3, text: '编写后端 API 接口', done: false },
   { id: 4, text: '开发前端页面组件', done: false },
   { id: 5, text: '进行单元测试', done: false },
   { id: 6, text: '部署到生产环境', done: false }
-]
+])
+
+let nextId = 7
+
+function addTodo(text) {
+  todos.value.push({ id: nextId++, text, done: false })
+}
+
+function toggleTodo(id) {
+  const todo = todos.value.find(t => t.id === id)
+  if (todo) todo.done = !todo.done
+}
 </script>
 
 <template>
   <div class="app">
     <h1 class="title">我的待办事项</h1>
-    <TodoList :todos="todos" />
+    <TodoInput @add="addTodo" />
+    <TodoList :todos="todos" @toggle="toggleTodo" />
   </div>
 </template>
 

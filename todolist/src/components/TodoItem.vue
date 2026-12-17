@@ -5,10 +5,12 @@ defineProps({
     required: true
   }
 })
+
+const emit = defineEmits(['toggle'])
 </script>
 
 <template>
-  <li class="todo-item">
+  <li class="todo-item" @click="emit('toggle', todo.id)">
     <span class="checkbox" :class="{ checked: todo.done }">
       {{ todo.done ? '✓' : '' }}
     </span>
@@ -24,6 +26,7 @@ defineProps({
   align-items: center;
   padding: 14px 16px;
   border-radius: 8px;
+  cursor: pointer;
   transition: background-color 0.2s;
 }
 

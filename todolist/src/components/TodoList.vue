@@ -7,6 +7,8 @@ defineProps({
     required: true
   }
 })
+
+const emit = defineEmits(['toggle'])
 </script>
 
 <template>
@@ -15,6 +17,7 @@ defineProps({
       v-for="todo in todos"
       :key="todo.id"
       :todo="todo"
+      @toggle="emit('toggle', $event)"
     />
   </ul>
 </template>
