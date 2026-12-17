@@ -1,27 +1,43 @@
 <script setup>
-const todos = [
+import { ref } from 'vue'
+import TodoList from './components/TodoList.vue'
+
+const todos = ref([
   { id: 1, text: '完成项目需求文档', done: true },
   { id: 2, text: '设计数据库表结构', done: true },
   { id: 3, text: '编写后端 API 接口', done: false },
   { id: 4, text: '开发前端页面组件', done: false },
   { id: 5, text: '进行单元测试', done: false },
   { id: 6, text: '部署到生产环境', done: false }
-]
+])
+
+const inputText = ref('')
+
+let nextId = 7
+
+function addTodo() {
+  const text = inputText.value.trim()
+  if (!text) return
+  todos.value.push({ id: nextId++, text, done: false })
+  inputText.value = ''
+}
 </script>
 
 <template>
   <div class="app">
     <h1 class="title">我的待办事项</h1>
-    <ul class="todo-list">
-      <li v-for="todo in todos" :key="todo.id" class="todo-item">
-        <span class="checkbox" :class="{ checked: todo.done }">
-          {{ todo.done ? '✓' : '' }}
-        </span>
-        <span class="todo-text" :class="{ done: todo.done }">
-          {{ todo.text }}
-        </span>
-      </li>
-    </ul>
+
+    <div class="add-bar">
+      <input
+        v-model="inputText"
+        @keyup.enter="addTodo"
+        class="add-input"
+        placeholder="请输入待办事项..."
+      />
+      <button class="add-btn" @click="addTodo">添加</button>
+    </div>
+
+    <TodoList :todos="todos" />
   </div>
 </template>
 
@@ -44,52 +60,39 @@ const todos = [
   text-align: center;
 }
 
-.todo-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+.add-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-.todo-item {
-  display: flex;
-  align-items: center;
-  padding: 14px 16px;
+.add-input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 2px solid #e5e7eb;
   border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.add-input:focus {
+  border-color: #3b82f6;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
   transition: background-color 0.2s;
 }
 
-.todo-item:hover {
-  background-color: #f9fafb;
-}
-
-.checkbox {
-  width: 22px;
-  height: 22px;
-  border: 2px solid #d1d5db;
-  border-radius: 6px;
-  margin-right: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 14px;
-  font-weight: bold;
-  flex-shrink: 0;
-  transition: all 0.2s;
-}
-
-.checkbox.checked {
-  background-color: #10b981;
-  border-color: #10b981;
-  color: #ffffff;
-}
-
-.todo-text {
-  font-size: 15px;
-  color: #374151;
-}
-
-.todo-text.done {
-  text-decoration: line-through;
-  color: #9ca3af;
+.add-btn:hover {
+  background-color: #2563eb;
 }
 </style>
